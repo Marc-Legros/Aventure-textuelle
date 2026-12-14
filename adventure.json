@@ -1,0 +1,21 @@
+{
+    "player": {
+        "name":"",
+        "gender":"",
+        "statistical": {
+            "strength": "",
+            "agility":"",
+            "capacity": {
+
+            }
+        },
+        "inventory": {
+            "weapon":"",
+            "object":""
+        }
+    },
+    "stories": {
+        "img_stories":"",
+        "text":""
+    }
+}
