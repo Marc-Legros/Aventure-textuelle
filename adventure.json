@@ -2,20 +2,22 @@
     "player": {
         "name":"",
         "gender":"",
-        "statistical": {
-            "strength": "",
-            "agility":"",
-            "capacity": {
-
-            }
+        "stats": {
+            "strength": 0,
+            "agility": 0
         },
+        "capacity": [],
         "inventory": {
-            "weapon":"",
-            "object":""
+            "weapon": null,
+            "objects": []
         }
     },
-    "stories": {
-        "img_stories":"",
-        "text":""
-    }
+    "stories": [
+        {
+            "id": 0,
+            "text":"",
+            "img":"",
+            "choices":[]
+        }
+    ] 
 }
