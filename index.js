@@ -86,7 +86,6 @@ function askName(){
 
 askName()
 
-
 const capacities = ["return by death", "regeneration"]
 
 function getCapacity() {
