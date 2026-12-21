@@ -1,9 +1,6 @@
 ﻿const fs = require("fs");
 const modele = JSON.parse(fs.readFileSync("adventure.json", "utf8"));
 
-modele.player.name.strength =  1 + Math.floor(Math.random()*max);
-modele.player.name.agility =  1 + Math.floor(Math.random()*max);
-
 const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
@@ -28,6 +25,7 @@ function askName(){
 
 askName()
 
+
 function rollDice(max) {
     return 1 + Math.floor(Math.random()*max);
 }
@@ -47,3 +45,43 @@ function rollDisadvantage(max) {
 const rollDice20 = () => rollDice(20);
 const rollAdvantage20 = () => rollAdvantage(20);
 const rollDisadvantage20 = () => rollDisadvantage(20);
+
+
+function getStrength(situation) {
+    let strength;
+
+    if(situation === "advantage") {
+        strength = rollAdvantage20
+    } else if (situation === "disadvantage") {
+        strength = rollDisadvantage20
+    } else {
+        strength = rollDice20
+    }
+
+    modele.player.stats.strength = strength
+    return strength
+}
+
+getStrength()
+getStrength("advantage")
+getStrength("disadvantage")
+
+
+function getAgility(situation) {
+    let agility;
+
+    if(situation === "advantage") {
+        agility = rollAdvantage20
+    } else if (situation === "disadvantage") {
+        agility = rollDisadvantage20
+    } else {
+        agility = rollDice20
+    }
+
+    modele.player.stats.agility = agility
+    return agility
+}
+
+getAgility()
+getAgility("advantage")
+getAgility("disadvantage")
