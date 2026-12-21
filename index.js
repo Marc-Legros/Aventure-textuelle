@@ -1,31 +1,6 @@
 ﻿const fs = require("fs");
 const modele = JSON.parse(fs.readFileSync("adventure.json", "utf8"));
 
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
-})
-
-
-function askName(){
-    rl.question("Quelle est votre nom Classe D ?", (reponse) => {
-        const name = reponse.trim();
-
-        if (name === "") {
-            console.log("Entrer un nom :")
-            askName()
-            return
-        }
-
-        adventure.player.name = name
-        console.log(`Avance, ${name} !`)
-        rl.close()
-    })
-}
-
-askName()
-
-
 function rollDice(max) {
     return 1 + Math.floor(Math.random()*max);
 }
@@ -85,3 +60,40 @@ function getAgility(situation) {
 getAgility()
 getAgility("advantage")
 getAgility("disadvantage")
+
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+})
+
+
+function askName(){
+    rl.question("Quelle est votre nom Classe D ?", (reponse) => {
+        const name = reponse.trim();
+
+        if (name === "") {
+            console.log("Entrer un nom :")
+            askName()
+            return
+        }
+
+        adventure.player.name = name
+        console.log(`Avance, ${name} !`)
+        rl.close()
+    })
+}
+
+askName()
+
+
+const capacities = ["return by death", "regeneration"]
+
+function getCapacity() {
+    const index = rollDice(capacities.length) - 1;
+    modele.player.capacity = capacities[index]
+    return modele.player.capacity  
+}
+
+getCapacity()
+console.log(modele.player.capacity)
