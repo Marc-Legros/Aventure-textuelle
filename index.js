@@ -109,3 +109,29 @@ function askGender(){
 }
 
 askName()
+
+function addObject(item) {
+    if (modele.player.inventory.objects.includes(item)) {
+        console.log(`Tu as déjà : $[item]`)
+        return
+    }
+
+    modele.player.inventory.objects.push(item);
+    console.log(`Objet obtenu : $[item]`)
+}
+
+function removeObejct(item) {
+    const index = modele.player.inventory.objects.indexOf(item);
+    if (index === -1) {
+        console.log(`Tu n'as pas : $[item]`);
+        return;
+    }
+
+    modele.player.inventory.objects.splice(index, 1);
+    console.log(`Objet retiré : $[item]`);
+}
+
+
+function hasObject(item) {
+    return modele.player.inventory.objects.includes(item)
+}
