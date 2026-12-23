@@ -120,15 +120,15 @@ function addObject(item) {
     console.log(`Objet obtenu : $[item]`)
 }
 
-function removeObejct(item) {
+function removeObeject(item) {
     const index = modele.player.inventory.objects.indexOf(item);
     if (index === -1) {
-        console.log(`Tu n'as pas : $[item]`);
+        console.log(`Tu n'as pas : ${item}`);
         return;
     }
 
     modele.player.inventory.objects.splice(index, 1);
-    console.log(`Objet retiré : $[item]`);
+    console.log(`Objet retiré : ${item}`);
 }
 
 
